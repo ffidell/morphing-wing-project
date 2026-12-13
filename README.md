@@ -30,6 +30,7 @@ The final design was re-optimised at model scale (Phase 3m: chord 691 mm, span 2
 
 | Phase | Folder | What it does |
 |---|---|---|
+| 0 | [`kinematics/solidworks`](kinematics/solidworks) | The original linkage, the starting design and baseline for every comparison: SolidWorks parts and assembly, link lengths, and the first Python scripts that built it through the SolidWorks API |
 | 1 | [`kinematics/phase1`](kinematics/phase1/phase1_summary.md) | Space available in the aerofoil, flap loads at landing and cruise (XFOIL), pin materials |
 | 2 | [`kinematics/phase2`](kinematics/phase2/README.md) | MATLAB model: mechanism pose for any flap angle, fit check, statics and stress |
 | 3 | [`kinematics/phase3`](kinematics/phase3/README.md) | Design search: sensitivity study, genetic algorithm, pattern-search polishing, XFOIL re-check on each design's own shape, scorecard |
