@@ -1,0 +1,73 @@
+clear; clc; close all;
+
+%% 1. Parameters to modify [mm]
+a = 40;       % OB
+h = 40;       % Height of actuator above O
+d = 50;       % OP
+r = 20;       % PD
+b = 50;       % PT
+c = 20;       % OC: C is below O
+ell = 80;     % AB
+
+L = sqrt(d^2 + (r+c)^2); % CD: calculated for the neutral position
+
+stroke = 10;             % Actuator stroke [mm]
+phi0 = 2*pi/180;         % Initial terminal angle [rad]
+s = linspace(0,stroke,201);
+
+%% 2. Characteristic equations
+F1 = @(xA,th) (-a*sin(th)-xA).^2 ...
+            + (a*cos(th)-h).^2 - ell^2;
+
+F2 = @(th,ph) (d*cos(th)-r*sin(ph)).^2 ...
+            + (d*sin(th)+r*cos(ph)+c).^2 - L^2;
+
+%% 3. Initial configuration
+th0 = fzero(@(th) F2(th,phi0), phi0/2);
+
+check = ell^2 - (a*cos(th0)-h)^2;
+assert(check > 0, 'Initial geometry is not feasible.');
+
+xA0 = -a*sin(th0) - sqrt(check); % A is to the left of B
+
+%% 4. Solve theta, then phi, for each actuator position
+theta = zeros(size(s));
+phi = zeros(size(s));
+th = th0;
+ph = phi0;
+
+for i = 1:numel(s)
+    th = fzero(@(t) F1(xA0+s(i),t), th);
+    ph = fzero(@(p) F2(th,p), ph);
+
+    theta(i) = th;
+    phi(i) = ph;
+end
+
+%% 5. Vertical displacement of T
+yT = d*sin(theta) + b*sin(phi);
+downward = yT(1) - yT;          % Positive when T moves down
+phi_deg = phi*180/pi;
+
+%% 6. Results
+figure('Color','w');
+
+subplot(2,1,1);
+plot(s,phi_deg,'LineWidth',1.8);
+grid on;
+xlabel('Actuator stroke [mm]');
+ylabel('\phi [deg]');
+title('Terminal orientation');
+
+subplot(2,1,2);
+plot(s,downward,'LineWidth',1.8);
+grid on;
+xlabel('Actuator stroke [mm]');
+ylabel('Downward displacement of T [mm]');
+title('Vertical displacement from the initial position');
+
+fprintf('Actuator stroke: %.2f mm\n',stroke);
+fprintf('Final orientation: %.2f deg\n',phi_deg(end));
+fprintf('Rotation from initial position: %.2f deg\n', ...
+        phi_deg(end)-phi_deg(1));
+fprintf('Downward displacement of T: %.2f mm\n',downward(end));

@@ -1,0 +1,62 @@
+# ---------------------------------------------------------------
+# What never goes to GitHub. Everything listed here stays on your
+# computer exactly as it is; Git just doesn't upload it.
+# ---------------------------------------------------------------
+
+# Research papers: copyrighted, link to them in the README instead
+research/*.pdf
+
+# Old backup copies of the code (Git history replaces them)
+**/backup_*/
+ASSUMPTIONS_backup_*.md
+*_backup_*.txt
+*.backup_*.txt
+
+# Results: only the final design's run (run_011) and the scaled model's run (mrun_006, 13 Dec 2026) are published
+kinematics/phase2/results/
+kinematics/phase2/matlab_run_log.txt
+kinematics/phase3/results/*
+!kinematics/phase3/results/run_011_belt_nolock/
+kinematics/phase3m/results/*
+!kinematics/phase3m/results/mrun_006_follow_belt_nolock/
+kinematics/phase3p/results/
+kinematics/phase4/results/*
+!kinematics/phase4/results/from_run_011_belt_nolock/
+kinematics/phase5/results/*
+!kinematics/phase5/results/from_run_011_belt_nolock/
+kinematics/phase6/results/*
+!kinematics/phase6/results/from_mrun_006_follow_belt_nolock/
+kinematics/solidworks/run_004_design1/
+
+# Phase 6.1 scaled-model geometry scripts (need files kept elsewhere)
+kinematics/phase6.1/
+
+# Phase 6 debugging scratch scripts and their output
+kinematics/phase6/dev/
+
+# XFOIL binary: download it from its official site instead
+*.exe
+
+# Personal notes and loose photos
+kinematics_constant_length_spec.md
+read through all of this before sta*.txt
+647704447_*.jpg
+
+# MATLAB clutter
+*.asv
+*.autosave
+slprj/
+
+# SolidWorks and Office lock files
+~$*
+*.swp
+
+# Python clutter
+__pycache__/
+*.pyc
+.venv/
+
+# OS clutter
+desktop.ini
+Thumbs.db
+.DS_Store

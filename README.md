@@ -1,0 +1,76 @@
+# Morphing trailing-edge flap for an A320-class wing
+
+A single-actuator, six-link mechanism that bends the rear of a wing section from **−2° to +30°** under a flexible skin, instead of a conventional hinged flap. Designed for a full-size A320 wing station (chord 3.8 m, NASA SC(2)-0414 aerofoil) as a third-year group project at INSA Lyon (2026).
+
+The mechanism is designed by code: a MATLAB pipeline models the kinematics, aerodynamic loads and structural sizing, a genetic algorithm searches the design space, and Python scripts build the chosen design in SolidWorks.
+
+![Final design at +30° flap](kinematics/phase5/results/from_run_011_belt_nolock/design_1/R011_D1_flap+30.png)
+
+## Results
+
+Final design (run_011, Design 1) compared with the original linkage. Forces are at limit load, per metre of span.
+
+| | Original linkage | Final design | Change |
+|---|---|---|---|
+| Peak actuator (screw) force | 121.9 kN | 79.9 kN | −34 % |
+| Peak pin force (pin O) | 173.6 kN | 129.4 kN | −25 % |
+| Fits inside the aerofoil with skin clearance | No | Yes | |
+
+![Design 1 through the flap range, with its pins and links sized](kinematics/phase3/results/run_011_belt_nolock/fig_hardware_design1_motion.png)
+
+![Trade-off between the top designs](kinematics/phase3/results/run_011_belt_nolock/fig_tradeoff.png)
+
+## Physical model (1:5.5)
+
+The final design was re-optimised at model scale (Phase 3m: chord 691 mm, span 210 mm, two mechanisms, M3 pins, 10 mm actuator stroke) and built as an editable SolidWorks model (Phase 6) with a 1 mm TPU belt skin clamped at 70 % chord and wrapped round a trailing-edge roller.
+
+![1:5.5 model with the belt skin, at 0°](kinematics/phase6/results/from_mrun_006_follow_belt_nolock/design_1/Rm006_D1_model_0deg.png)
+
+## How it works
+
+| Phase | Folder | What it does |
+|---|---|---|
+| 1 | [`kinematics/phase1`](kinematics/phase1/phase1_summary.md) | Space available in the aerofoil, flap loads at landing and cruise (XFOIL), pin materials |
+| 2 | [`kinematics/phase2`](kinematics/phase2/README.md) | MATLAB model: mechanism pose for any flap angle, fit check, statics and stress |
+| 3 | [`kinematics/phase3`](kinematics/phase3/README.md) | Design search: sensitivity study, genetic algorithm, pattern-search polishing, XFOIL re-check on each design's own shape, scorecard |
+| 3m, 3p | [`phase3m`](kinematics/phase3m/README.md), [`phase3p`](kinematics/phase3p/README.md) | Variants: re-optimising for the physical model, and a mechanism that follows a required tail path |
+| 4 | [`kinematics/phase4`](kinematics/phase4/README.md) | Kinematics by loop-closure equations (derived by hand), rates, dead point, cross-check against Phase 3 |
+| 5 | [`kinematics/phase5`](kinematics/phase5/README.md) | Python + SolidWorks API: one draggable part per link with mates as joints |
+| 6 | [`kinematics/phase6`](kinematics/phase6/README.md) | Fully equation-driven, editable SolidWorks model of the scaled physical model, with the belt or hidden-rubber skin |
+
+Design assumptions and their sources are in [`ASSUMPTIONS.md`](ASSUMPTIONS.md).
+
+## Design history: skin types
+
+The flexible skin went through five designs. All five are still in the Phase 3 code and can be selected with one line (`p.skin.type` in `kinematics/phase3/mw_params.m`); only the final one's results are published here.
+
+| Skin type | Idea | Runs | Outcome |
+|---|---|---|---|
+| `sliding` | Stiff skin moulded in the cruise shape, one end sliding | none (comparison only) | Kept as the Attempt 2 comparison |
+| `stretch` | Soft silicone-type skin fixed at both ends, stretching with the flap | 000-004 | Team decision 21 Nov 2026, replaced by the belt on 26 Nov |
+| `roller_slot` | Carbon skins; the upper one keeps a constant length (±0.2 %) and only bends, the lower one slides on rollers | 007-008 | No design that fits inside the wing could keep the upper skin at constant length |
+| `rubber_slot` | Carbon skins whose front ends slide into slots, pulled back by hidden rubber straps | 009 | Used for run_009 and the physical-model runs; the belt became the default again from run_010 |
+| **`belt`** (final) | Carbon strips joined by a rubber section that wraps a roller in the trailing edge; the carbon only bends | 005-006, 010, **011** | **Final design: run_011, Design 1** |
+
+## Tools
+
+- **MATLAB** with the Optimization and Global Optimization Toolboxes (genetic algorithm, `patternsearch`)
+- **XFOIL** for the aerodynamic loads, called from MATLAB
+- **Python** with `pywin32` driving the **SolidWorks API**
+- Developed with an AI coding assistant (Claude) connected to MATLAB and SolidWorks through MCP; results were verified against hand-derived loop-closure equations
+
+## How to run
+
+1. Install MATLAB (with the two toolboxes above) and [XFOIL](https://web.mit.edu/drela/Public/web/xfoil/). Put `xfoil.exe` in `kinematics/phase3/data/`.
+2. In MATLAB, go to `kinematics/phase3` and run `run_all`. It runs the whole search and writes a numbered folder under `results/`.
+3. For a chosen design: `run_kinematics(1, 'run_011')` in `phase4`, and with SolidWorks open, `run_solidworks(1, 'run_011')` in `phase5` (needs Python 3 with `pywin32`; the standard Python 3.13 install is found automatically, otherwise set `s.python_exe` in `phase5/sw_settings.m`).
+
+Included results: the final aircraft-scale run (`run_011`), and the 1:5.5 physical-model design that follows its Design 1 (`phase3m/results/mrun_006_follow_belt_nolock`) with its Phase 6 SolidWorks model (`phase6/results/from_mrun_006_follow_belt_nolock`).
+
+## Team
+
+See [CREDITS.md](CREDITS.md).
+
+## Sources
+
+The research papers used are listed in [`research/skin_overview_notes.md`](research/skin_overview_notes.md) and the phase summaries; they are not included here for copyright reasons.
