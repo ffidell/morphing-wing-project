@@ -1,0 +1,28 @@
+% Design 5: kinematics (Phase 4). Needs \usepackage{amsmath,booktabs}.
+\subsection*{Design 5}
+Mechanism frame: origin $O$, $\vec{x}_0$ along the slider rail. Lengths in mm, $\delta = -\varphi$ (flap down positive), $L_{CD} = 472.50$~mm.
+\begin{align}
+\vec{OA} &= x_A\,\vec{x}_0 + 129.25\,\vec{y}_0, \qquad \vec{AB} = 333.23\,\vec{x}_2 \nonumber\\
+\vec{OB} &= 106.68\left[\cos(\theta + 93.19^{\circ})\,\vec{x}_0 + \sin(\theta + 93.19^{\circ})\,\vec{y}_0\right] \nonumber\\
+\vec{OB} &= \vec{OA} + \vec{AB} \nonumber\\
+F_1(\theta, x_A) &= \left(106.68\cos(\theta + 93.19^{\circ}) - x_A\right)^2 \nonumber\\
+&\quad + \left(106.68\sin(\theta + 93.19^{\circ}) - 129.25\right)^2 - 333.23^2 = 0 \\
+\vec{OP} &= 260.17\,\vec{x}_3, \qquad \vec{PD} = 98.68\left[\cos(\varphi + 127.31^{\circ})\,\vec{x}_0 + \sin(\varphi + 127.31^{\circ})\,\vec{y}_0\right] \nonumber\\
+\vec{OC} &= -239.78\,\vec{x}_0 - 93.36\,\vec{y}_0, \qquad \vec{CD} = 472.50\,\vec{x}_5 \nonumber\\
+\vec{OP} + \vec{PD} &= \vec{OC} + \vec{CD} \nonumber\\
+F_2(\theta, \varphi) &= \left(260.17\cos\theta + 98.68\cos(\varphi + 127.31^{\circ}) + 239.78\right)^2 \nonumber\\
+&\quad + \left(260.17\sin\theta + 98.68\sin(\varphi + 127.31^{\circ}) + 93.36\right)^2 - 472.50^2 = 0 \\
+\theta' &= -\frac{\partial F_1/\partial x_A}{\partial F_1/\partial \theta}, \qquad \varphi' = -\frac{\partial F_2/\partial \theta}{\partial F_2/\partial \varphi}\,\theta', \qquad \ddot{\theta} = \theta'\,a + \theta''\,v^2
+\end{align}
+\begin{table}[h]\centering\small
+\begin{tabular}{rrrrrrrrr}\toprule
+$\delta$ ($^\circ$) & $\theta$ ($^\circ$) & $\beta$ ($^\circ$) & $\gamma$ ($^\circ$) & $x_A-x_{A0}$ (mm) & $d\delta/dx_A$ ($^\circ$/mm) & $\theta'$ ($^\circ$/mm) & $\mu_B$ ($^\circ$) & $\mu_D$ ($^\circ$) \\\midrule
+-2 & 2.05 & -3.96 & 22.26 & -3.79 & 0.5172 & -0.5428 & 99.2 & 107.0 \\
++0 & 0.00 & -3.91 & 21.33 & 0.00 & 0.5386 & -0.5400 & 97.1 & 106.0 \\
++10 & -9.14 & -3.98 & 17.20 & 17.03 & 0.6370 & -0.5361 & 88.0 & 100.1 \\
++20 & -17.03 & -4.42 & 13.63 & 31.67 & 0.7314 & -0.5428 & 80.6 & 93.7 \\
++30 & -24.07 & -5.09 & 10.38 & 44.50 & 0.8304 & -0.5559 & 74.2 & 86.9 \\
+\bottomrule\end{tabular}
+\caption{Design 5: kinematics at selected flap angles.}
+\end{table}
+First dead point beyond the working range: toggle at D (CD in line with PD) at $\delta = 150.09^\circ$.

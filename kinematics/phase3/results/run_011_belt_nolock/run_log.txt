@@ -1,0 +1,6 @@
+2026-12-02 00:52  run_011_belt_nolock created (sensitivity.csv already in run_010)
+2026-12-02 00:52  run_sensitivity
+2026-12-02 00:53  run_search ga, population 120, up to 80 generations
+2026-12-02 01:09  run_refine patternsearch (search results from run_011_belt_nolock, no rear spar rule)
+2026-12-02 01:09  run_report (top designs from run_011_belt_nolock)
+2026-12-02 01:10  run_xfoil_check (top designs from run_011_belt_nolock)

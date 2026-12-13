@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design scorecard</title>
+<style>
+  :root { --ink:#1b1f24; --sub:#5b636d; --line:#dfe3e8; --bg:#f6f7f9; --card:#fff; --accent:#2f5d8a; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  header { padding:22px 28px 10px; }
+  h1 { margin:0; font-size:22px; }
+  h2 { font-size:16px; margin:0 0 10px; }
+  .sub { color:var(--sub); font-size:13px; }
+  main { display:grid; grid-template-columns: 300px 1fr; gap:18px; padding:10px 28px 40px; align-items:start; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin-bottom:18px; }
+  aside { position:sticky; top:12px; }
+  .w { display:grid; grid-template-columns: 92px 1fr 26px; align-items:center; gap:8px; margin:6px 0; }
+  .w label { font-size:13px; }
+  .w output { text-align:right; font-variant-numeric:tabular-nums; color:var(--sub); }
+  input[type=range] { width:100%; accent-color:var(--accent); }
+  select, button { font:inherit; padding:4px 8px; border:1px solid var(--line); border-radius:6px; background:#fff; }
+  button { cursor:pointer; }
+  button:hover { border-color:var(--accent); }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:8px; }
+  .rank { display:grid; grid-template-columns: 82px 1fr 40px; align-items:center; gap:10px; margin:8px 0; }
+  .rank .name { font-weight:600; }
+  .bar { display:flex; height:24px; background:#eef0f3; border-radius:5px; overflow:hidden; }
+  .bar div { height:100%; }
+  .rank .tot { font-weight:700; font-variant-numeric:tabular-nums; }
+  .legend { display:flex; flex-wrap:wrap; gap:12px; margin-top:6px; font-size:12px; color:var(--sub); }
+  .legend span::before { content:""; display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:5px; background:var(--c); vertical-align:-1px; }
+  table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums; }
+  th, td { padding:5px 8px; border-bottom:1px solid var(--line); text-align:center; font-size:13px; }
+  th:first-child, td:first-child { text-align:left; }
+  thead th { position:sticky; top:0; background:#fff; z-index:1; }
+  tr.cat td { background:#eef1f6; font-weight:600; text-align:left; }
+  td.v { border-left:2px solid #fff; }
+  td.ref, th.ref { color:var(--sub); }
+  tr.off td { opacity:.38; }
+  .m { display:flex; gap:6px; align-items:flex-start; }
+  .m small { display:block; color:var(--sub); font-size:11.5px; }
+  .unit { color:var(--sub); font-size:12px; }
+  .notes p { margin:6px 0; }
+  .tag { display:inline-block; padding:1px 7px; border-radius:10px; font-size:12px; background:#fde8e8; color:#8a1f1f; margin-left:6px; }
+  .tag.ok { background:#e5f4e8; color:#1d5f2c; }
+  details summary { cursor:pointer; font-weight:600; }
+  .scroll { overflow-x:auto; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } aside { position:static; } }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">Design scorecard</h1>
+  <div class="sub" id="subtitle"></div>
+</header>
+<main>
+<aside>
+  <div class="card">
+    <h2>How much each category matters</h2>
+    <div id="weights"></div>
+    <div class="row">
+      <button id="eq">All equal</button>
+      <button id="reset">Defaults</button>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Scoring</h2>
+    <div class="row" style="margin-top:0">
+      <select id="mode">
+        <option value="rel">Relative to the best</option>
+        <option value="mm">Best = 100, worst = 0</option>
+      </select>
+    </div>
+    <div class="w" id="scaleRow" style="grid-template-columns: 92px 1fr 40px; margin-top:10px">
+      <label for="scale">Zero at</label>
+      <input type="range" id="scale" min="5" max="100" step="5">
+      <output id="scaleOut"></output>
+    </div>
+    <div class="sub" id="modeNote"></div>
+    <div class="row"><button id="csv">Download these scores (CSV)</button></div>
+  </div>
+</aside>
+<section>
+  <div class="card">
+    <h2>Ranking</h2>
+    <div id="ranking"></div>
+    <div class="legend" id="legend"></div>
+    <div class="sub" style="margin-top:8px">Each bar is split into the categories' shares of the total. Untick a measure in the table to leave it out.</div>
+  </div>
+  <div class="card notes">
+    <h2>What stands out</h2>
+    <div id="notes"></div>
+  </div>
+  <div class="card">
+    <h2>All measures</h2>
+    <div class="sub" style="margin-bottom:8px">Colour: green = best of the ranked designs on that measure, red = score 0. &#9733; = best. The original linkage is greyed and not ranked. Hover a measure for what it means.</div>
+    <div class="scroll"><table id="tbl"></table></div>
+  </div>
+  <div class="card">
+    <details>
+      <summary>Design variables (where each design sits between its bounds)</summary>
+      <div class="scroll" style="margin-top:10px"><table id="vars"></table></div>
+    </details>
+  </div>
+  <div class="card">
+    <details>
+      <summary>How the scores are worked out</summary>
+      <div id="method" class="sub" style="margin-top:8px"></div>
+    </details>
+  </div>
+</section>
+</main>
+<script>
+const DATA = /*DATA*/null;
+const PAL = ['#2f6fb0','#e07b28','#3a9a5b','#c0413b','#8063b8','#8c6046','#d46aa6','#7a7f86'];
+const st = { w: DATA.weights.slice(), on: DATA.metrics.map(m => m.on), mode: 'rel', scale: Math.round(DATA.scale*100) };
+const num = v => (v === null || v === undefined || Number.isNaN(v)) ? NaN : v;
+const ranked = DATA.ranked.map((r, i) => r ? i : -1).filter(i => i >= 0);
+const vals = m => m.values.map(num);
+const arr = x => Array.isArray(x) ? (x.length ? x[0] : null) : x;
+
+function scores() {
+  const M = DATA.metrics, n = DATA.designs.length;
+  const S = M.map((m, j) => {
+    let v = vals(m);  const cap = arr(m.cap);  if (cap !== null && cap !== undefined) v = v.map(x => Math.min(x, cap));
+    const vr = ranked.map(i => v[i]).filter(x => !Number.isNaN(x));
+    if (!vr.length) return v.map(() => NaN);
+    const best = m.dir > 0 ? Math.max(...vr) : Math.min(...vr);
+    const worst = m.dir > 0 ? Math.min(...vr) : Math.max(...vr);
+    const ref = arr(m.ref);
+    return v.map(x => {
+      if (Number.isNaN(x)) return NaN;
+      if (st.mode === 'mm') { if (best === worst) return 1; return Math.max(0, Math.min(1, (x - worst) / (best - worst))); }
+      const rf = (ref !== null && ref !== undefined) ? ref : Math.max(Math.abs(best), 1e-12);
+      return Math.max(0, Math.min(1, 1 - Math.max(0, m.dir * (best - x)) / rf / (st.scale / 100)));
+    });
+  });
+  const C = DATA.categories.map(c => {
+    const rows = M.map((m, j) => j).filter(j => M[j].cat === c && st.on[j]);
+    return Array.from({length: n}, (_, i) => { const s = rows.map(j => S[j][i]).filter(x => !Number.isNaN(x)); return s.length ? s.reduce((a, b) => a + b, 0) / s.length : NaN; });
+  });
+  const wsum = DATA.categories.reduce((a, c, q) => a + (C[q].every(Number.isNaN) ? 0 : st.w[q]), 0);
+  const T = Array.from({length: n}, (_, i) => {
+    if (!DATA.ranked[i] || wsum === 0) return NaN;
+    return DATA.categories.reduce((a, c, q) => a + (Number.isNaN(C[q][i]) ? 0 : st.w[q] * C[q][i]), 0) / wsum;
+  });
+  return { S, C, T, wsum };
+}
+
+function hsl(s, grey) {
+  if (Number.isNaN(s)) return '#eeeeee';
+  const c = `hsl(${Math.round(120 * s)}, 55%, ${grey ? 92 : 83}%)`;
+  return c;
+}
+function fmt(v, d) { return Number.isNaN(num(v)) ? '-' : num(v).toFixed(d); }
+
+function dominance() {
+  const M = DATA.metrics, out = {};
+  for (const i of ranked) for (const j of ranked) {
+    if (i === j || out[i]) continue;
+    let ge = true, gt = false;
+    M.forEach((m, q) => {
+      if (!st.on[q] || !ge) return;
+      const a = num(m.values[i]) * m.dir, b = num(m.values[j]) * m.dir;
+      if (Number.isNaN(a) || Number.isNaN(b)) return;
+      const t = 1e-9 * Math.max(1, Math.abs(a));
+      if (b < a - t) ge = false; else if (b > a + t) gt = true;
+    });
+    if (ge && gt) out[i] = DATA.designs[j];
+  }
+  return out;
+}
+
+function buildWeights() {
+  const box = document.getElementById('weights');  box.innerHTML = '';
+  DATA.categories.forEach((c, q) => {
+    const d = document.createElement('div');  d.className = 'w';
+    d.innerHTML = `<label for="w${q}" style="color:${PAL[q % PAL.length]};font-weight:600">${c}</label>
+      <input type="range" id="w${q}" min="0" max="10" step="1" value="${st.w[q]}"><output>${st.w[q]}</output>`;
+    d.querySelector('input').addEventListener('input', e => { st.w[q] = +e.target.value; d.querySelector('output').textContent = st.w[q]; render(); });
+    box.appendChild(d);
+  });
+}
+
+function render() {
+  const { S, C, T, wsum } = scores();
+  const M = DATA.metrics, n = DATA.designs.length;
+  // ranking
+  const order = ranked.slice().sort((a, b) => (T[b] || 0) - (T[a] || 0));
+  const R = document.getElementById('ranking');  R.innerHTML = '';
+  order.forEach(i => {
+    const d = document.createElement('div');  d.className = 'rank';
+    const segs = DATA.categories.map((c, q) => {
+      const v = Number.isNaN(C[q][i]) ? 0 : st.w[q] * C[q][i] / (wsum || 1) * 100;
+      return `<div style="width:${v}%;background:${PAL[q % PAL.length]}" title="${c}: ${v.toFixed(1)} of the total (category score ${fmt(100*C[q][i],0)})"></div>`;
+    }).join('');
+    d.innerHTML = `<div class="name">${DATA.designs[i]}</div><div class="bar">${segs}</div><div class="tot">${fmt(100*T[i],0)}</div>`;
+    R.appendChild(d);
+  });
+  document.getElementById('legend').innerHTML = DATA.categories.map((c, q) => `<span style="--c:${PAL[q % PAL.length]}">${c} (${st.w[q]})</span>`).join('');
+  // notes
+  const dom = dominance(), N = document.getElementById('notes');  N.innerHTML = '';
+  order.forEach((i, r) => {
+    const on = M.map((m, j) => j).filter(j => st.on[j] && !Number.isNaN(S[j][i]));
+    const allEq = j => ranked.every(k => Math.abs(S[j][k] - S[j][i]) < 1e-9);
+    const best = on.filter(j => S[j][i] >= 0.999 && !allEq(j)).map(j => M[j].name.toLowerCase());
+    const mn = j => Math.min(...ranked.map(k => S[j][k]).filter(x => !Number.isNaN(x)));
+    const worst = on.filter(j => S[j][i] <= mn(j) + 1e-9 && S[j][i] < 0.95 && !allEq(j)).map(j => M[j].name.toLowerCase());
+    let s = `<b>${r + 1}. ${DATA.designs[i]}</b> (${fmt(100*T[i],0)})`;
+    s += dom[i] ? `<span class="tag">beaten on every measure by ${dom[i]}</span>` : `<span class="tag ok">not beaten on every measure</span>`;
+    if (best.length) s += `<br>Best at: ${best.join(', ')}.`;
+    if (worst.length) s += `<br>Weakest at: ${worst.join(', ')}.`;
+    const lim = DATA.limits[i] || [];  const L = Array.isArray(lim) ? lim : [lim];
+    if (L.length) s += `<br><span class="sub">At a search limit (widening that bound could help): ${L.join('; ')}.</span>`;
+    const p = document.createElement('p');  p.innerHTML = s;  N.appendChild(p);
+  });
+  // table
+  let h = '<thead><tr><th>Measure</th><th>Unit</th>' + DATA.designs.map((d, i) => `<th class="${DATA.ranked[i] ? '' : 'ref'}">${d}</th>`).join('') + '</tr></thead><tbody>';
+  const cats = [...new Set(M.map(m => m.cat))];
+  cats.forEach(c => {
+    const q = DATA.categories.indexOf(c);
+    h += `<tr class="cat"><td colspan="${2 + n}"><span style="color:${PAL[q % PAL.length]}">&#9632;</span> ${c} &nbsp;<span class="unit">score: ${ranked.map(i => DATA.designs[i].replace('Design ', 'D') + ' ' + fmt(100*C[q][i],0)).join(' &middot; ')}</span></td></tr>`;
+    M.forEach((m, j) => {
+      if (m.cat !== c) return;
+      const vr = ranked.map(i => num(m.values[i])).filter(x => !Number.isNaN(x));
+      const bv = m.dir > 0 ? Math.max(...vr) : Math.min(...vr);
+      h += `<tr class="${st.on[j] ? '' : 'off'}"><td><div class="m"><input type="checkbox" data-j="${j}" ${st.on[j] ? 'checked' : ''} title="Include in the score">` +
+           `<span title="${m.note}">${m.name} ${m.dir > 0 ? '&uarr;' : '&darr;'}<small>${m.note}</small></span></div></td><td class="unit">${m.unit}</td>`;
+      DATA.designs.forEach((d, i) => {
+        const v = num(m.values[i]);
+        const star = DATA.ranked[i] && !Number.isNaN(v) && Math.abs(v - bv) <= 1e-9 * Math.max(1, Math.abs(bv)) ? ' &#9733;' : '';
+        h += `<td class="v ${DATA.ranked[i] ? '' : 'ref'}" style="background:${hsl(S[j][i], !DATA.ranked[i])}" title="score ${fmt(100*S[j][i],0)}">${fmt(v, m.dec)}${star}</td>`;
+      });
+      h += '</tr>';
+    });
+  });
+  h += `<tr class="cat"><td colspan="2">Total</td>${DATA.designs.map((d, i) => `<td>${DATA.ranked[i] ? '<b>' + fmt(100*T[i],0) + '</b>' : '-'}</td>`).join('')}</tr></tbody>`;
+  const tbl = document.getElementById('tbl');  tbl.innerHTML = h;
+  tbl.querySelectorAll('input[type=checkbox]').forEach(cb => cb.addEventListener('change', e => { st.on[+e.target.dataset.j] = e.target.checked; render(); }));
+  // mode text
+  document.getElementById('scaleRow').style.display = st.mode === 'rel' ? 'grid' : 'none';
+  document.getElementById('scaleOut').textContent = st.scale + ' %';
+  document.getElementById('modeNote').textContent = st.mode === 'rel'
+    ? `Score 100 for the best design, falling to 0 at ${st.scale} % worse than the best. Small differences stay small.`
+    : 'Best ranked design = 100, worst = 0 on every measure. Even tiny differences become the full range, so use with care.';
+  window._last = { S, C, T };
+}
+
+function buildVars() {
+  const V = DATA.vars, nm = DATA.varNames;
+  let h = '<thead><tr><th>Variable</th><th>Lower</th><th>Upper</th>' + DATA.designs.map((d, i) => `<th class="${DATA.ranked[i] ? '' : 'ref'}">${d}</th>`).join('') + '</tr></thead><tbody>';
+  nm.forEach((v, q) => {
+    h += `<tr><td>${v}</td><td class="unit">${DATA.lb[q]}</td><td class="unit">${DATA.ub[q]}</td>`;
+    DATA.designs.forEach((d, i) => {
+      const x = V[i][q], z = (x - DATA.lb[q]) / (DATA.ub[q] - DATA.lb[q]);
+      const edge = z < 0.01 || z > 0.99;
+      h += `<td class="${DATA.ranked[i] ? '' : 'ref'}" style="${edge ? 'background:#fde8e8' : ''}" title="${(100*z).toFixed(0)} % of the way from lower to upper">${(+x).toPrecision(4)}</td>`;
+    });
+    h += '</tr>';
+  });
+  document.getElementById('vars').innerHTML = h + '</tbody>';
+}
+
+function csv() {
+  const { S, C, T } = window._last, M = DATA.metrics;
+  const L = [['measure', 'category', 'unit', 'included', ...DATA.designs].join(',')];
+  M.forEach((m, j) => L.push([`"${m.name}"`, m.cat, m.unit, st.on[j] ? 1 : 0, ...m.values.map(v => fmt(v, 6))].join(',')));
+  M.forEach((m, j) => L.push([`"score: ${m.name}"`, m.cat, '0-100', st.on[j] ? 1 : 0, ...S[j].map(v => fmt(100*v, 1))].join(',')));
+  DATA.categories.forEach((c, q) => L.push([`"category: ${c} (weight ${st.w[q]})"`, c, '0-100', '', ...C[q].map(v => fmt(100*v, 1))].join(',')));
+  L.push(['"total"', '', '0-100', '', ...T.map(v => fmt(100*v, 1))].join(','));
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([L.join('\r\n')], { type: 'text/csv' }));
+  a.download = `design_scorecard_${DATA.run}_custom.csv`;  a.click();
+}
+
+document.getElementById('title').textContent = `Design scorecard - ${DATA.run}`;
+document.getElementById('subtitle').textContent = `Made ${DATA.date}. Forces from ${DATA.loads}. ${ranked.length} ranked designs; the original linkage is shown for reference.`;
+document.getElementById('method').innerHTML = `
+  <p><b>Measure score (0-100).</b> "Relative to the best": 100 &times; (1 &minus; |value &minus; best| / reference / zero-at), where best is the best ranked design and the reference is the best value itself (so it is a percentage difference), except for measures whose best value can be near zero, which use a fixed reference: flap-rate unevenness 100 % (so zero-at is in percentage points), bottom-skin slack 5 % strain (stretch skin only). A value better than the best ranked one (only the original can have one) scores 100. "Weakest at" lists only measures where a design is last and scores under 95. Dead-point margins above ${arr(DATA.metrics.find(m => m.name.startsWith('Dead')).cap)} deg count as equal. "Best = 100, worst = 0" stretches the ranked designs to the full range instead.</p>
+  <p><b>Category score</b> = mean of its ticked measures. <b>Total</b> = weighted mean of the category scores with the sliders. The default weights and zero-at value are in scorecard_settings.m; the PDF uses those.</p>
+  <p><b>Build tolerance.</b> Each link length, the slider height and the ground pivot C position is moved by &plusmn;1 mm in turn (one at a time), and the flap angle is re-solved at the screw positions of 0 and +30 deg. The worse sign is kept for each item and the items are combined as root sum square (they would not all be off the same way at once).</p>
+  <p><b>Beaten on every measure</b> means another ranked design is at least as good on every ticked measure and better on one, so there is no weighting that would pick it.</p>
+  <p>Kinematics use the Phase 4 solver (kin_solve, kin_deadpoint) from -2 to +30 deg. Skin strains include the pre-stretch. Values come from MATLAB (run_scorecard.m); this page only re-weights them.</p>`;
+document.getElementById('scale').value = st.scale;
+document.getElementById('scale').addEventListener('input', e => { st.scale = +e.target.value; render(); });
+document.getElementById('mode').addEventListener('change', e => { st.mode = e.target.value; render(); });
+document.getElementById('eq').addEventListener('click', () => { st.w = st.w.map(() => 1); buildWeights(); render(); });
+document.getElementById('reset').addEventListener('click', () => { st.w = DATA.weights.slice(); st.on = DATA.metrics.map(m => m.on); st.scale = Math.round(DATA.scale*100); st.mode = 'rel';
+  document.getElementById('scale').value = st.scale; document.getElementById('mode').value = 'rel'; buildWeights(); render(); });
+document.getElementById('csv').addEventListener('click', csv);
+buildWeights();  buildVars();  render();
+</script>
+</body>
+</html>

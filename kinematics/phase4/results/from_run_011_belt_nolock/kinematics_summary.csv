@@ -1,0 +1,4 @@
+design,stroke_range_mm,theta_range_deg,beta_range_deg,gamma_range_deg,flap_rate_min_deg_per_mm,flap_rate_max_deg_per_mm,muB_worst_deg,muD_worst_deg,AB_lean_max_deg,dead_point_deg,dead_point_type,dead_point_margin_deg,loop_residual,theta_vs_phase3_deg,xA_vs_phase3_mm,rates_vs_finite_diff,energy_balance_error
+Original linkage,28.453,14.417,0.391,15.972,0.9915,1.3135,76.98,36.31,0.39,95.25,toggle at D (CD in line with PD),65.25,4.2e-16,2.5e-14,1.1e-13,3.3e-06,1.0e-15
+Design 1,49.535,26.180,5.502,11.522,0.5072,0.7989,73.03,75.54,9.62,146.64,toggle at D (CD in line with PD),116.64,5.9e-15,5.2e-14,8.5e-14,1.5e-05,1.1e-15
+Design 5,48.291,26.124,1.209,11.887,0.5172,0.8304,74.21,72.95,5.09,150.09,toggle at D (CD in line with PD),120.09,7.9e-16,4.1e-14,1.1e-13,2.2e-05,8.5e-16

@@ -1,0 +1,7 @@
+design,xfoil_runs_ok,xfoil_runs_total,max_tail_Fn_change_pct,max_tail_M_change_pct,screw_kN_table,screw_kN_xfoil,pin_kN_table,pin_kN_xfoil,lock_kN_table,lock_kN_xfoil,gap_ratio_table,gap_ratio_xfoil,passes_table,passes_xfoil,score_table,score_xfoil
+Baseline,68,68,0,0,121.9,121.9,173.6,173.6,0,0,-0.292,-0.292,0,0,3.856,3.856
+Design 1,68,68,9.335,6.802,79.94,79.94,129.4,129.4,0,0,1.054,1.054,1,1,2.466,2.466
+Design 2,68,68,17.09,6.427,78.97,78.97,133.4,133.4,0,0,1.057,1.057,1,1,2.476,2.476
+Design 3,68,68,17.09,6.49,79.21,79.21,139.6,139.6,0,0,1.068,1.068,1,1,2.492,2.492
+Design 4,68,68,17.17,6.521,79.55,79.55,139.8,139.8,0,0,1.058,1.058,1,1,2.501,2.501
+Design 5,68,68,17.08,6.404,81.91,81.91,137.3,137.3,0,0,1.092,1.092,1,1,2.552,2.552

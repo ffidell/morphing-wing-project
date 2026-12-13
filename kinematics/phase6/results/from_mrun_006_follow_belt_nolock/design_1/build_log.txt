@@ -1,0 +1,19 @@
+kept Rm006_D1_Skeleton
+kept Rm006_D1_Wing_fixed
+kept Rm006_D1_Interior_structure
+built Rm006_D1_Tail
+built Rm006_D1_Belt
+built Rm006_D1_Roller
+built Rm006_D1_Link1_Slider
+built Rm006_D1_Link2_AB
+built Rm006_D1_Link3_BOP
+built Rm006_D1_Link4_PD_Tail
+built Rm006_D1_Link5_CD
+Drive_slider flipped to the other side of Drive_ref
+check: Drive_slider = 792.253 mm -> flap -2.000 deg (Phase 3: -2)
+check: Drive_slider = 790.908 mm -> flap -0.000 deg (Phase 3: +0)
+check: Drive_slider = 787.215 mm -> flap 10.000 deg (Phase 3: +10)
+check: Drive_slider = 784.716 mm -> flap 20.000 deg (Phase 3: +20)
+check: Drive_slider = 782.632 mm -> flap 30.000 deg (Phase 3: +30)
+worst flap-angle difference: 2.52e-08 deg
+assembly saved Rm006_D1_Model.SLDASM

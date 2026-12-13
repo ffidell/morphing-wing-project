@@ -1,0 +1,2 @@
+L_OB,ang_BOP_deg,H_A,L_OP,L_PD,ang_PD_deg,xC,OC,L_AB,yO_frac,stroke_mm,peakScrew_N,peakPin_N,minGapRatio,feasible,score,dist_from_start,maxPivotMove_mm,rubberNeedRatio,skinDk_per_m,skinStrainMax,railAngle_deg,transAngleMin_deg,front_chord,back_chord,bolt_max_M
+19.8736,87.57,21.4545,47.3036,19.5778,127.31,-45.2782,20.3,22.0436,0.518,9.00636,39.0533,72.9549,0.597625,0,1.03905,0,0,NaN,NaN,NaN,9.61617,73.0299,0.634466,0.684542,3

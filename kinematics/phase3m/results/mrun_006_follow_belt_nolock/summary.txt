@@ -1,0 +1,17 @@
+Phase 3m mrun_006_follow_belt_nolock  (2026-12-13 12:03)
+Mode follow, scale 0.1818, start = run_011 design 1 x 0.1818, follow_tol 0.05 of chord, 7 min
+Skin type: belt (TPU strips, E 26 MPa, t 1 mm), no air load, tail 0.05 kg/mechanism
+Roller belt: rubber 1.5 mm, E 2.47 MPa, prestretch 0.05, belt rules 0
+Links: aluminium plate 3 mm, bolts M3 minimum, hole +0.2 mm, rim 2 mm
+
+Starting design: stroke 9.01 mm, screw 39 N, gap ratio 0.60, fails: too close to the skin
+Design 1: stroke 9.62 mm (x1.07), screw 23 N, gap ratio 1.05, distance 0.45, passes every rule
+   L_OB 19.61, ang_BOP_deg 92.48, H_A 21.72, L_OP 75.84, L_PD 15.59, ang_PD_deg 139.2, xC -79.75, OC 3.141, L_AB 22.56, yO_frac 0.5475
+Design 2: stroke 9.60 mm (x1.07), screw 23 N, gap ratio 1.05, distance 0.44, passes every rule
+   L_OB 19.61, ang_BOP_deg 92.48, H_A 21.72, L_OP 75.84, L_PD 15.59, ang_PD_deg 139.2, xC -78.46, OC 3.141, L_AB 22.56, yO_frac 0.5475
+Design 3: stroke 9.16 mm (x1.02), screw 24 N, gap ratio 1.05, distance 0.44, passes every rule
+   L_OB 19.75, ang_BOP_deg 93.61, H_A 21.94, L_OP 75.19, L_PD 15.59, ang_PD_deg 138.1, xC -79.47, OC 5.516, L_AB 23.95, yO_frac 0.5475
+Design 4: stroke 8.91 mm (x0.99), screw 25 N, gap ratio 1.05, distance 0.43, passes every rule
+   L_OB 19.61, ang_BOP_deg 93.61, H_A 21.94, L_OP 75.19, L_PD 15.59, ang_PD_deg 137, xC -78.46, OC 6.595, L_AB 23.95, yO_frac 0.5475
+Design 5: stroke 8.30 mm (x0.92), screw 26 N, gap ratio 1.05, distance 0.43, passes every rule
+   L_OB 19.61, ang_BOP_deg 95.86, H_A 21.94, L_OP 75.08, L_PD 15.59, ang_PD_deg 137, xC -79.75, OC 10.05, L_AB 22.56, yO_frac 0.5475

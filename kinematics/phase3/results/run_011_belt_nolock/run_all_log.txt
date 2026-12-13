@@ -1,0 +1,9 @@
+run_all started 2026-12-02 00:52, from step sensitivity
+sensitivity  done in   0.4 min 
+search       done in   9.0 min 
+refine       done in   7.8 min 
+report       done in   0.6 min 
+xfoil        done in   0.9 min 
+scorecard    done in   0.2 min 
+total 18.9 min
+
