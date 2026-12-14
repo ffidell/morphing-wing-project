@@ -75,3 +75,9 @@ See [CREDITS.md](CREDITS.md).
 ## Sources
 
 The research papers used are listed in [`research/skin_overview_notes.md`](research/skin_overview_notes.md) and the phase summaries; they are not included here for copyright reasons.
+
+## Copyright / Licence
+
+© 2026 Fidel Martinez Bayliss and Lucas Grossschupff. All rights reserved.
+
+No permission is granted to copy, modify or redistribute this work without written permission from the authors. See [LICENSE](LICENSE).
