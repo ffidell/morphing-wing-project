@@ -49,7 +49,7 @@ Drawback: a spherical bearing has a larger outside diameter than a plain bushing
 |---|---|---|
 | Pin | 15-5PH H1025 (AMS 5659): Ftu 1069 MPa, Fty 1000 MPa, E 196 GPa, 7.85 g/cm3 | Stainless (no plating), good toughness, stress-corrosion-resistant condition, standard aerospace material |
 | Bushing | Nickel-aluminium bronze C63000 (AMS 4640), 2 mm wall, installed wet | Flap and landing-gear bushing material, wear and galling resistant, isolates the pin from the aluminium |
-| Lug | 6061-T6, e/D = 2.0 (edge distance = 2 x hole diameter), lug thickness = pin diameter | Matches the available bearing allowable; e/D >= 1.5 keeps bearing as the failure mode |
+| Lug | 6061-T6, e/D = 1.5 (edge distance = 1.5 x hole diameter), lug thickness = pin diameter | e/D >= 1.5 keeps bearing as the failure mode. Written as 2.0 on 24 Nov; the model now uses 1.5 (`p.lug.e_over_D` in `phase3/mw_params.m`), with shear-out and net-section checks on each lug |
 | Joint | Double shear (clevis) | Halves the pin shear and reduces pin bending compared with single shear |
 
 The pin diameter is the largest of: shear, bearing on the lug, and pin bending in the clevis. With these choices pin bending usually governs. For the small demonstrator, commercial hardened steel clevis pins (for example MS20392, alloy steel, rated by shear strength) are the practical equivalent.

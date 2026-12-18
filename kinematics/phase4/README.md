@@ -1,6 +1,11 @@
 # Phase 4: kinematics of the top designs (MATLAB)
 
-Phase 4 takes the top designs from a Phase 3 run and works out their kinematics with the method of the hand sheet (`kinematics\WhatsApp Image 2026-11-04 at 14.57.21*.jpeg`): vector loops, projection on the fixed frame, elimination of the passive angles, two loop-closure equations F1 and F2. It adds what the hand sheet stops short of: solving them over the flap range, the rates (first and second derivatives), the dead point, and checks against Phase 3.
+**What it does:** Kinematics of the top designs by the hand-derived loop-closure equations: positions, rates, dead point, check against Phase 3.  
+**Needs:** MATLAB; a Phase 3 run.  
+**Run:** `run_kinematics(1, 'run_011')`  
+**Outputs:** `results/from_<run>/`: kinematics sheets (PDF, CSV, LaTeX).
+
+Phase 4 takes the top designs from a Phase 3 run and works out their kinematics with the method of the hand sheet ([`docs/hand_derivation_kinematics_1.jpeg`](../../docs/hand_derivation_kinematics_1.jpeg) and [`_2`](../../docs/hand_derivation_kinematics_2.jpeg)): vector loops, projection on the fixed frame, elimination of the passive angles, two loop-closure equations F1 and F2. It adds what the hand sheet stops short of: solving them over the flap range, the rates (first and second derivatives), the dead point, and checks against Phase 3.
 
 ## How to run
 ```

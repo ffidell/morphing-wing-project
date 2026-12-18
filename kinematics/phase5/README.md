@@ -1,5 +1,10 @@
 # Phase 5: one design as a draggable SolidWorks assembly
 
+**What it does:** Builds one design as a draggable SolidWorks assembly: one part per link, mates as joints.  
+**Needs:** MATLAB, SolidWorks, Python 3 with pywin32; a Phase 3 run.  
+**Run:** `run_solidworks(1, 'run_011')`  
+**Outputs:** `results/from_<run>/design_<k>/`: parts, assembly, pose images.
+
 Phase 5 builds one design from a Phase 3 run in SolidWorks: one part per link, pin holes at the pivots and
 mates as joints, so the flap can be dragged through its range. It is a visualisation of the Phase 3 geometry.
 Nothing in it feeds back into Phases 1-4.

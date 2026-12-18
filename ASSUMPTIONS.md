@@ -2,7 +2,7 @@
 
 Assumptions made in the morphing trailing-edge flap project (A320 wing section, chord 3.8 m, NASA SC(2)-0414).
 Each entry states the assumption and the value used; where it matters, how it compares with the real aircraft and what it affects.
-Values are those in the model for run_011_belt_nolock (2 Dec 2026), the run of the final design (Design 1); checked against the live settings on 8 Dec 2026. Earlier version: `ASSUMPTIONS_backup_2026-11-27.md`. Source files: `kinematics\phase3\mw_params.m`, `kinematics\phase3\mw_opt_settings.m`, `kinematics\phase4\kin_settings.m`.
+Values are those in the model for run_011_belt_nolock (2 Dec 2026), the run of the final design (Design 1); checked against the live settings on 8 Dec 2026. Source files: `kinematics\phase3\mw_params.m`, `kinematics\phase3\mw_opt_settings.m`, `kinematics\phase4\kin_settings.m`.
 [EST] = estimated value, not taken from a source or a chosen product.
 
 ---

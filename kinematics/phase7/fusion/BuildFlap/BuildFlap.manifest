@@ -1,0 +1,8 @@
+{
+  "autodeskProduct": "Fusion",
+  "type": "script",
+  "author": "",
+  "description": {"": "Phase 7: full-size roller belt flap with one central actuator, design from current_design.json"},
+  "supportedOS": "windows|mac",
+  "editEnabled": true
+}

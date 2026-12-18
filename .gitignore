@@ -4,9 +4,10 @@
 # ---------------------------------------------------------------
 
 # Research papers: copyrighted, link to them in the README instead
-research/*.pdf
+docs/research/*.pdf
 
-# Old backup copies of the code (Git history replaces them)
+# Old backup copies of the code (Git history replaces them), and the archive folder they were moved to
+_archive/
 **/backup_*/
 ASSUMPTIONS_backup_*.md
 *_backup_*.txt
@@ -26,10 +27,12 @@ kinematics/phase5/results/*
 !kinematics/phase5/results/from_run_011_belt_nolock/
 kinematics/phase6/results/*
 !kinematics/phase6/results/from_mrun_006_follow_belt_nolock/
+kinematics/phase7/results/*
+!kinematics/phase7/results/from_run_011_belt_nolock/
+kinematics/phase7m/results/*
+!kinematics/phase7m/results/from_run_011_belt_nolock/
 kinematics/solidworks/run_004_design1/
 
-# Phase 6.1 scaled-model geometry scripts (need files kept elsewhere)
-kinematics/phase6.1/
 
 # Phase 6 debugging scratch scripts and their output
 kinematics/phase6/dev/

@@ -1,0 +1,8 @@
+{
+  "autodeskProduct": "Fusion",
+  "type": "script",
+  "author": "",
+  "description": {"": "Phase 7m: builds the 1:5.5 wind-tunnel model from geometry scripts/fus_data.json"},
+  "supportedOS": "windows|mac",
+  "editEnabled": true
+}

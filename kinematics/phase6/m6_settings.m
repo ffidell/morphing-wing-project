@@ -5,7 +5,8 @@ function s = m6_settings()
 
 %% ---- Where the design comes from ----------------------------------------------------------
 s.phase3_dir = fullfile(fileparts(mfilename('fullpath')), '..', 'phase3');   % Phase 3 code and results
-s.source_run = 'run_006';  % Phase 3 run to read top_designs.csv from ('' = newest run that has one).
+s.source_run = 'mrun_006'; % run to read top_designs.csv from ('' = newest Phase 3 run that has one). 18 Dec 2026: was run_006
+                           % (not published); mrun_006 = the recommended 1:5.5 model design, belt skin, on GitHub.
                            % A name starting 'mrun_' reads a Phase 3m physical-model run: it is already model size,
                            % so s.scale (and bolt_min, pin_clear, rim, skin_t, fit_clear, n_mech) come from that run
 s.phase3m_dir = fullfile(fileparts(mfilename('fullpath')), '..', 'phase3m');   % Phase 3m results (mrun_ names)
