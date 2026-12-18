@@ -1,5 +1,10 @@
 # Phase 6: the scaled physical model in SolidWorks
 
+**What it does:** Builds the 1:5.5 physical model as a fully equation-driven, editable SolidWorks model (belt or hidden-rubber skin).  
+**Needs:** MATLAB, SolidWorks, Python 3 with pywin32; a Phase 3 or 3m run.  
+**Run:** `run_model(1, 'mrun_006')`  
+**Outputs:** `results/from_<run>/design_<k>/`: parts, assembly, `model_parameters.txt` (published: from mrun_006).
+
 Phase 6 turns one Phase 3 design into a SolidWorks model you can build. Phase 5 used fixed coordinates.
 Here every sketch is made with normal SolidWorks tools (sketch, extrude, cut, reference planes and axes), and
 every point in every sketch is a real dimension. Each dimension is driven by an equation on a small set of shared
@@ -13,7 +18,7 @@ Phase 5 is unchanged and still works as before.
 2. In MATLAB, go to `kinematics\phase6` and run:
 
 ```matlab
-run_model(1)                  % design 1 of the run set in m6_settings.m (run_006)
+run_model(1)                  % design 1 of the run set in m6_settings.m (mrun_006)
 run_model(3, 'run_007')       % design 3 of another run
 run_model(1, '', false)       % write the data files only, no SolidWorks
 run_model(1, 'mrun_001')      % design 1 of a Phase 3m (physical-model) run

@@ -1,9 +1,9 @@
 # Phase 1 checkpoint: packaging envelope and aerodynamic loads
 
-Date: 16 Nov 2026. Status: Phase 1 complete, waiting for answers before Phase 2.
+Date: 16 Nov 2026. This is the Phase 1 snapshot as written then. Later decisions (full-size 3.8 m chord, screw actuator, no cruise lock) are in [Phase 3](../phase3/README.md) and [`ASSUMPTIONS.md`](../../ASSUMPTIONS.md).
 Every value marked **provisional** is a placeholder used only to produce example numbers. It is not a design decision.
 
-## 1. Check of `Moprhing_wing.m.txt`
+## 1. Check of `Moprhing_wing.m.txt` (now in `kinematics/solidworks/`)
 
 - Ran unchanged (in Octave). 10 mm stroke takes phi from +2.00 deg to -30.05 deg, with theta from +1.01 deg to -13.43 deg.
 - **Sign convention:** in the file, phi positive = trailing edge up. Flap deflection (down positive) is therefore `delta = -phi`. The file already covers the -2 deg to +30 deg target.
@@ -27,7 +27,7 @@ Every value marked **provisional** is a placeholder used only to produce example
 | Approach speed at MLW | about 135 to 137 kt | Medium |
 | Cruise | M 0.78 at FL350 to FL390 | Good |
 
-SC(2)-0414 is a stand-in: the real A320 section is proprietary and is thinner outboard. The project proposal in the research folder names the **A350**, not the A320.
+SC(2)-0414 is a stand-in: the real A320 section is proprietary and is thinner outboard. The project proposal in `docs/research` names the **A350**, not the A320.
 
 ## 3. Packaging envelope (SC(2)-0414 outer profile)
 
@@ -121,10 +121,6 @@ Illustration only (c = 333 mm, 0.2 m span, +30 deg, attached flow): 0.21 N.m at 
 3. The locked cruise case loads the mechanism more than the +30 deg approach case (about 1.3 to 2.2 times in typical conditions), because dynamic pressure is three times higher and a supercritical section carries lift near its trailing edge. The lock should not rely on motor holding torque.
 4. A slotless morphing flap at +30 deg has separated flow in this 2D estimate. It will not match a slotted Fowler flap's lift. This is the "flow separation" metric in the proposal and needs CFD.
 5. Uncertainty: 2D, no slat, no slot, no 3D effects; cruise is a subsonic approximation. Treat cruise numbers as +/-30 % until Phase 4 CFD.
-
-## 7. Open questions
-
-See the chat checkpoint. Phase 2 does not start until they are answered.
 
 ## Sources
 

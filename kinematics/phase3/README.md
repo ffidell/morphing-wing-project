@@ -1,5 +1,10 @@
 # Phase 3: design search (MATLAB)
 
+**What it does:** Design search: sensitivity study, genetic algorithm, pattern-search polishing, XFOIL re-check on each design's own shape, scorecard.  
+**Needs:** MATLAB with the Optimization and Global Optimization Toolboxes; XFOIL for the re-check.  
+**Run:** `run_all` (about 30-60 min)  
+**Outputs:** `results/run_###_<skin>_<lock>/`: `top_designs.csv`, figures, `design_scorecard.html` (published: run_011).
+
 This folder is a complete copy of the Phase 2 model, extended, plus the search tools. Phase 2 is unchanged.
 
 ## How to run
@@ -20,7 +25,7 @@ This folder is a complete copy of the Phase 2 model, extended, plus the search t
 - Started as a background MATLAB (`matlab -batch "run_all"`), it skips the question and says how to run the improvement step later.
 - Keep the computer plugged in and awake.
 
-**Physical model: Phase 3m (added 1 Dec 2026).** To re-optimise a design for the 3D-printed / aluminium model (TPU skin, no air loads, real M5+ bolts, long screw stroke), use `..\phase3m\run_model_search` (see `phase3m\README.md`). It uses this folder's code; the only changes here are two small hooks: `mw_hardware.m` sizes the model's hardware when `p.hw_model` is set (never set by Phase 3), and `mw_tail_fitting.m` accepts the model's plate-zone bar widths and no longer stops if the tail-plate outline collapses to a line. Phase 3 results are unchanged (checked on run_009 D5: same stroke and score). Backups: `backup_2026-12-01_before_phase3m`.
+**Physical model: Phase 3m (added 1 Dec 2026).** To re-optimise a design for the 3D-printed / aluminium model (TPU skin, no air loads, real M5+ bolts, long screw stroke), use `..\phase3m\run_model_search` (see `phase3m\README.md`). It uses this folder's code; the only changes here are two small hooks: `mw_hardware.m` sizes the model's hardware when `p.hw_model` is set (never set by Phase 3), and `mw_tail_fitting.m` accepts the model's plate-zone bar widths and no longer stops if the tail-plate outline collapses to a line. Phase 3 results are unchanged (checked on run_009 D5: same stroke and score).
 
 To look at a top design in detail, set `p.design.use = 1` (or 2 to 5) in `mw_params.m` and run `main_morphing_wing`. Set it back to 0 for the values typed in the file. The design is read from the newest run that has a `top_designs.csv`; the Command Window says which run.
 
@@ -101,7 +106,7 @@ Each rule becomes a number that is 0 when the rule is met and grows the worse it
 
 `viol = v_fit + v_shape + v_trans + v_fwd + v_aft`. A design passes only if `viol = 0`. In the fast search, a design with `viol > 1.5` is marked "far from fitting" and its forces are not computed. Example (run_002 baseline): smallest gap ratio -0.21 gives `v_fit = 1.21`, worst angle at D 36.3 deg gives `v_trans = 0.08`, so `viol = 1.29` and it fails.
 
-Then, for the designs that are scored: `score = screw force / ref_force_N + w_pin x pin force / ref_pin_N` (limit cases, lower is better). Since 30 Nov 2026 a third term is added: `w_pinsum x (sum of the six pins' own peak forces) / ref_pinsum_N` (`o.w_pinsum = 0.25`, `o.ref_pinsum_N = 500e3`; 0 switches it off). Each pin A, B, O, P, D, C is taken at its own worst pose, because each lug is sized by its own peak. Outputs `M.sumPin` and `M.pinPeaks`. Backup before the change: `phase3\backup_2026-11-30b_before_pin_sum`. Polishing minimises `score + 100 x (viol + max(0, 1.05 - smallest gap ratio))`, so breaking a rule always costs more than any force saving.
+Then, for the designs that are scored: `score = screw force / ref_force_N + w_pin x pin force / ref_pin_N` (limit cases, lower is better). Since 30 Nov 2026 a third term is added: `w_pinsum x (sum of the six pins' own peak forces) / ref_pinsum_N` (`o.w_pinsum = 0.25`, `o.ref_pinsum_N = 500e3`; 0 switches it off). Each pin A, B, O, P, D, C is taken at its own worst pose, because each lug is sized by its own peak. Outputs `M.sumPin` and `M.pinPeaks`. Polishing minimises `score + 100 x (viol + max(0, 1.05 - smallest gap ratio))`, so breaking a rule always costs more than any force saving.
 
 ## Mechanical lock (added 24 Nov 2026)
 Set in `mw_params.m`, section "Mechanical lock". Load cases with `p.cases(k).locked = true` (the two cruise cases) are held by the lock, at `p.lock.angle_deg` (0 deg) only.
@@ -331,7 +336,6 @@ Set `p.skin.type = 'rubber_slot'` in `mw_params.m` (the default since 30 Nov 202
 - **Rules (hidden rubber only):** strip kept in the slot + stretched rubber + anchor must fit between each slot and the anchor limit `p.skin.rubber.anchor_frac` (55 % chord); carbon curvature change <= 5 /m; the linkage keeps clear of both slot + rubber pockets (30 mm deep). The tail-path rule stays on.
 - **Outputs:** `main_morphing_wing` prints a hidden-rubber block and saves `rubber_slot.csv`; the scorecard's Skin category scores the rubber space used and the carbon curvature change.
 - **No search has been run with it yet** (30 Nov 2026). Check on run_006 Design 1 (a belt design): free length upper 567-670 mm (travel 99 mm), lower 525-588 mm (61 mm); rubber 523 mm upper and 322 mm lower; space needed 772 mm upper (room 572 mm along the skin, does not fit) and 490 mm lower (room 580 mm, fits); curvature change 2.3 / 3.2 /m; rubber tension up to about 1.06 kN each (room temperature); peak screw force 38.2 kN (37.6 kN with the belt); self-check passes. It fails the fit because pin B enters the upper pocket at +30 deg (gap ratio 0.18; 1.07 without the pockets). A search is needed to find designs with a smaller upper-skin travel.
-- Backup of the files changed: `backup_2026-11-30_before_rubber_slot`.
 
 ## Tail fitting check (added 28 Nov 2026)
 With option B (`p.fit.rigid_tail = true`), link 4 and the tail rib are one plate, and E and T are rigid points with no pins. `mw_fit` leaves the last `p.fit.tail_trim_mm` (70 mm) of bars D-T, P-T and P-E out of the fit check, because that part of each bar becomes the tail fitting. `mw_tail_fitting.m` checks the fitting itself.
@@ -344,7 +348,6 @@ With option B (`p.fit.rigid_tail = true`), link 4 and the tail rib are one plate
 `main_morphing_wing` prints a `Tail` line in the fit table and the pull-in of each bar. The fitting outline (convex hull of the bar strips in the end zone, each cut to the envelope) is returned as `T.poly`; Phase 5 draws it in SolidWorks.
 
 Results (28 Nov 2026, current belt model): run_006 Design 1 ratio 1.30 (113.6 mm depth against 87.4 mm needed, at the tail face), Design 3 1.36, run_004 Design 1 1.59. The tail face is always the tightest station. Each design's overall fit is unchanged (the linkage itself is tighter than the fitting).
-Backup of the files changed: `backup_2026-11-28_before_tail_fitting`.
 
 ## What the model does not check
 - Links passing over each other or over pins. The links must be stacked in different planes in CAD.

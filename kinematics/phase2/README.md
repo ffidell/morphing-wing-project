@@ -1,9 +1,14 @@
 # Phase 2: morphing-flap model (MATLAB)
 
+**What it does:** The first complete MATLAB model of the mechanism: pose at any flap angle, fit in the aerofoil, air loads, pin forces and stresses. Frozen as it was in Nov 2026; Phase 3 is the live model.  
+**Needs:** MATLAB.  
+**Run:** `main_morphing_wing`  
+**Outputs:** `results/` (not published).
+
 Run `main_morphing_wing.m`. Edit only `mw_params.m`: every input is there.
 
 ## What it does
-1. **Kinematics.** Your loop equations F1 and F2 from `Moprhing_wing.m`, solved for each flap angle (down positive, delta = -phi).
+1. **Kinematics.** Your loop equations F1 and F2 from `Moprhing_wing.m` (now `kinematics/solidworks/Moprhing_wing.m.txt`), solved for each flap angle (down positive, delta = -phi).
 2. **Fit.** Places the scaled linkage in the SC(2)-0414 profile and measures the gap from every pin and link to the skin over the whole sweep.
 3. **Air loads.** Pressure on the solid tail and on the free flexible skins, from the XFOIL tables in `data/aero_tables.csv`.
 4. **Forces.** 15 equilibrium equations give every pin force and the actuator force.

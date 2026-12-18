@@ -1,9 +1,14 @@
 # Phase 3m: design search for the physical model (MATLAB)
 
+**What it does:** Re-optimises a Phase 3 design for the 1:5.5 physical model (model-size bolts, plates, TPU skin, clearances).  
+**Needs:** MATLAB with the same toolboxes; a Phase 3 run to follow.  
+**Run:** `run_model_search`  
+**Outputs:** `results/mrun_###_<mode>_<skin>_<lock>/` (published: mrun_006).
+
 Phase 3m ("m" for model) re-optimises the linkage for the **3D-printed / aluminium physical model** instead of the
-aircraft. It runs the whole analysis **at model size** (1/5 by default), because the things that matter on the
+aircraft. It runs the whole analysis **at model size** (1/5.5 by default, chord 691 mm), because the things that matter on the
 model do not shrink with the scale: bolts stay M3 or bigger (M5 before 13 Dec 2026), plates come in stock thicknesses, the TPU skin is
-1.5 mm, and the clearances are real millimetres.
+1.0 mm, and the clearances are real millimetres.
 
 What changes compared with Phase 3:
 
@@ -27,6 +32,7 @@ tail-path rule. There is only one copy of that code.
 cd ...\kinematics\phase3m
 run_model_search            % the real search -> results\mrun_###_<mode>_<skin>_nolock (a new folder every time)
 run_model_search('test')    % 1-minute check that everything runs -> results\mrun_test_<mode>_<skin>_nolock (overwritten each time)
+run_model_search('', 'follow_run', 'run_012', 'follow_design', 3, 'mode', 'follow')   % override any mm_settings value for one call (run_pipeline uses this)
 ```
 
 The follow search took 7 minutes for mrun_001 (genetic algorithm, stopped early once converged, then 5 polishes);
@@ -168,5 +174,4 @@ number of mechanisms come from the run's own settings.
 Two small additions in Phase 3 (Phase 3's own results are unchanged; checked on run_009 D5: same stroke and
 score): `mw_hardware.m` sizes the model hardware when `p.hw_model` is set (only Phase 3m sets it), and
 `mw_tail_fitting.m` uses the plate-zone bar widths when they are given and no longer stops when the tail-plate
-outline collapses to a line. Backups of the files changed in phases 3, 4 and 6 are in each phase's
-`backup_2026-12-01_before_phase3m` folder.
+outline collapses to a line.

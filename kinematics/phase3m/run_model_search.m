@@ -1,8 +1,11 @@
-function rd = run_model_search(test)
+function rd = run_model_search(test, varargin)
 % RUN_MODEL_SEARCH  Phase 3m: design search for the physical model, at model size (settings: mm_settings.m).
 %   run_model_search          full search -> results\mrun_###_<mode>_<skin> (a new folder every time; <mode> = s.mode,
 %                             follow or free; <skin> = s.skin_type), e.g. mrun_003_free_belt
 %   run_model_search('test')  a 2-minute check of the whole chain -> results\mrun_test_<mode>_<skin> (overwritten)
+%   run_model_search('', 'follow_run', 'run_012', 'follow_design', 3, 'mode', 'follow')
+%                             any mm_settings value overridden for this call only (used by run_pipeline);
+%                             the overrides are saved in the run folder as settings_overrides.txt
 % Steps:
 %   1. builds Phase 3's inputs at model size (mm_build): TPU skin, no air load, aluminium links, real bolts
 %   2. checks the starting design (follow mode: the chosen Phase 3 design x scale) with every rule
@@ -15,6 +18,10 @@ function rd = run_model_search(test)
 here = fileparts(mfilename('fullpath'));
 isTest = nargin >= 1 && strcmpi(test, 'test');
 s = mm_settings();
+for i = 1:2:numel(varargin)
+    if ~isfield(s, varargin{i}), error('mm_settings has no setting ''%s''.', varargin{i}); end
+    s.(varargin{i}) = varargin{i+1};
+end
 [p, o, F] = mm_build(s);
 if isTest
     o.ga_pop = 12;  o.ga_generations = 3;  o.ga_stall = 3;  o.ga_elite = 2;  o.n_refine = 2;  o.refine_evals = 40;
@@ -35,6 +42,11 @@ if isnan(F.ref_stroke) || F.ref_stroke <= 0, F.ref_stroke = 10; end
 M0 = mm_eval(p, o, F, s, F.x, 'full');
 fprintf('Starting design: stroke %.2f mm, screw %.0f N, gap ratio %.2f, %s\n', M0.stroke, M0.peakFact, M0.minGap, local_pass(M0));
 save(fullfile(rd, 'model_setup.mat'), 'p', 'o', 's', 'F');      % Phase 4 and Phase 6 read the model inputs from here
+if ~isempty(varargin)
+    fid = fopen(fullfile(rd, 'settings_overrides.txt'), 'w');
+    for i = 1:2:numel(varargin), fprintf(fid, 's.%s = %s\n', varargin{i}, mat2str(varargin{i+1})); end
+    fclose(fid);
+end
 
 %% ---- genetic algorithm --------------------------------------------------------------------------
 solver = mw_solver('ga', 'search');

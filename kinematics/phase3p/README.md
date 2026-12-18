@@ -1,5 +1,10 @@
 # Phase 3p: a new mechanism for the required tail motion (MATLAB)
 
+**What it does:** Designs a mechanism whose tail follows a required path at every flap angle, without a cruise lock.  
+**Needs:** MATLAB with the same toolboxes.  
+**Run:** `run_tail_search`  
+**Outputs:** `results/prun_###/` (not published).
+
 Phase 3p ("p" for tail **p**ath) designs a new internal mechanism that moves the rigid tail through **the same
 positions** as KIN_v01 Design 1 at every flap angle (±0.5 mm), so the skin and belt stay exactly the same, **without a
 cruise lock**. The mechanism is **Phase 3's own linkage, laid out exactly as in every Phase 3 run**: same links, same
@@ -104,8 +109,7 @@ are reported.
 - Test run (20 designs × 3 generations, not a real search): ran end to end, reuse difference 2e-7 %, no passing design
   yet (expected in a test).
 
-The earlier free-pivot version (O and P anywhere) is kept in `backup_2026-12-02_before_phase3_layout\`, with its result
-`results\prun_001_belt_nolock` (it passed, but with a rearranged linkage).
+An earlier free-pivot version (O and P anywhere) gave `results\prun_001_belt_nolock` (it passed, but with a rearranged linkage).
 
 ## What you get (in `results\prun_###_belt_nolock\`)
 

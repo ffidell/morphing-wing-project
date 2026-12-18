@@ -1,0 +1,321 @@
+{
+ "_readme": "Every input of the Attempt 3 CAD model. Edit, then run fusion/BuildFlap in Fusion (Shift+S). Lengths in mm, angles in degrees.",
+ "version": "v01",
+ "model_name": "Full-size roller belt flap",
+ "wing": {
+  "chord": 3800,
+  "span_ratio": 0.3333333,
+  "n_mech": 2,
+  "x_flex_start_frac": 0.7,
+  "x_flex_end_frac": 0.85,
+  "airfoil_file": "data/sc20414.dat",
+  "kinematics_file": "data/poses_run_011_design_1.json"
+ },
+ "flap_deg": [
+  0,
+  10,
+  20,
+  30,
+  -2
+ ],
+ "visible_deg": 0,
+ "fixed_wing": {
+  "t_skin": 2.0,
+  "spar_x_frac": [
+   0.15,
+   0.5
+  ],
+  "t_spar": 6.0
+ },
+ "belt": {
+  "t_carbon": 1.83,
+  "t_rubber": 2.0,
+  "margin_to_TE": 15,
+  "friction": "neglected (pure roller)"
+ },
+ "anchor_lap": {
+  "lap_len": 40,
+  "bolt_d": 4.8,
+  "csk_head_d": 9.5,
+  "csk_angle_deg": 100,
+  "bolt_pitch": 25,
+  "bolt_rows_frac": [
+   0.25,
+   0.75
+  ],
+  "nut_d": 8.0,
+  "nut_h": 3.0,
+  "joggle_ramp": 4.0
+ },
+ "tip_joint": {
+  "overlap": 20,
+  "rubber_cap": 0.8,
+  "hole_d": 3.0,
+  "hole_pitch": 12
+ },
+ "linkage": {
+  "rigid_points": "E and T are not pins: link 4 and the tail are one rigid part; E and T stay as theoretical points",
+  "belt_clearance": 2.0,
+  "tail_fitting_len": 120,
+  "gusset_len": 70,
+  "e_over_D": 1.5,
+  "bush_wall": 2.0,
+  "layer_z": {
+   "AB": -45,
+   "L3": 0,
+   "L4": 45,
+   "CD": 85
+  },
+  "pin_z": {
+   "A": [
+    -68,
+    -22
+   ],
+   "B": [
+    -60,
+    23
+   ],
+   "O": [
+    -102,
+    117
+   ],
+   "C": [
+    -102,
+    117
+   ],
+   "P": [
+    -23,
+    61
+   ],
+   "D": [
+    29,
+    98
+   ]
+  }
+ },
+ "support": {
+  "bracket_z": [
+   -95,
+   110
+  ],
+  "bracket_t": 10,
+  "bracket_x_start": 1903,
+  "bracket_x_lap_clear": 2610,
+  "bracket_drop_at_lap": 16
+ },
+ "actuator": {
+  "base_model": "Actuonix L16-R 150:1 RC linear servo, scaled up in force (layout kept: motor parallel to the screw, spur gearbox at the rear, guided push tube with rod-end clevis)",
+  "peak_force_N": 68100,
+  "screw_d": 40,
+  "screw_lead": 5,
+  "nut_d": 70,
+  "nut_len": 50,
+  "nut_offset_from_A": 163,
+  "rod_od": 50,
+  "rod_id": 44,
+  "clevis_back": 48,
+  "clevis_base_t": 12,
+  "cheek_t": 10,
+  "cheek_h": 50,
+  "gearbox_x": [
+   1905,
+   1955
+  ],
+  "gearbox_y": [
+   -62,
+   85
+  ],
+  "motor_d": 70,
+  "motor_y": -20,
+  "motor_x": [
+   1955,
+   2045
+  ],
+  "bushing_len": 40,
+  "bushing_h": 64,
+  "plate_t": 8,
+  "plate_y": [
+   -86,
+   110
+  ],
+  "mount_bolt_d": 10,
+  "mount_bolts": [
+   [
+    1920,
+    -74
+   ],
+   [
+    2010,
+    -74
+   ],
+   [
+    2085,
+    -74
+   ],
+   [
+    1920,
+    100
+   ],
+   [
+    2010,
+    100
+   ],
+   [
+    2085,
+    100
+   ]
+  ],
+  "ring_w": 1.6,
+  "ring_h": 0.25,
+  "ring_rgb": {
+   "-2": [
+    40,
+    90,
+    220
+   ],
+   "0": [
+    40,
+    170,
+    70
+   ],
+   "10": [
+    240,
+    200,
+    30
+   ],
+   "20": [
+    240,
+    120,
+    20
+   ],
+   "30": [
+    210,
+    30,
+    30
+   ]
+  }
+ },
+ "platform": {
+  "_note": "lightweight shelf on the lower skin; outer webs bolted to both support ribs so the thrust goes into the ribs in-plane",
+  "deck_y_top": -62,
+  "deck_t": 6,
+  "web_t": 6,
+  "web_z": [
+   -87,
+   -45,
+   102
+  ],
+  "foot_t": 3,
+  "foot_gap": 0.5,
+  "light_holes": [
+   [
+    1950,
+    -150,
+    35
+   ],
+   [
+    2050,
+    -150,
+    35
+   ]
+  ],
+  "web_bolt_d": 8,
+  "web_bolts": [
+   [
+    1925,
+    -100
+   ],
+   [
+    2000,
+    -200
+   ],
+   [
+    2075,
+    -100
+   ]
+  ],
+  "rivet_d": 4.8,
+  "rivet_x": [
+   1925,
+   1960,
+   1995,
+   2030,
+   2065
+  ],
+  "rivet_z": [
+   -70,
+   0,
+   60
+  ],
+  "saddle_w": 50
+ },
+ "export": {
+  "folder": "exports",
+  "step": true,
+  "f3d": true,
+  "screenshots": true
+ },
+ "actuator31": {
+  "_note": "Attempt 3.1: ONE central actuator at mid-span pushing a cross bar that joins both screw pins A. Sized for about 159 kN (2 x 79.7 kN, no cruise lock; 115 kN with a link 3 lock). Estimates.",
+  "bar_depth": 100,
+  "bar_h": 60,
+  "bar_wall": 8,
+  "clevis_back": 48,
+  "clevis_base_t": 12,
+  "cheek_t": 12,
+  "cheek_h": 60,
+  "lug_len": 30,
+  "lug_h": 70,
+  "lug_t": 30,
+  "lug_pin_d": 36,
+  "slot_clear": 2,
+  "liner_t": 2,
+  "screw_d": 63,
+  "screw_lead": 10,
+  "nut_d": 105,
+  "nut_len": 60,
+  "nut_offset": 190,
+  "rod_od": 75,
+  "rod_id": 65,
+  "out_clevis_back": 48,
+  "gearbox_ahead": 300,
+  "gearbox_len": 60,
+  "gearbox_top": 30,
+  "gearbox_w": 180,
+  "deck_below_axis": 145,
+  "deck_t": 8,
+  "web_t": 8,
+  "motor_below_axis": 102.5,
+  "motor_d": 80,
+  "motor_len": 80,
+  "bushing_len": 40,
+  "bushing_h": 90,
+  "bushing_w": 150,
+  "web_holes": [
+   [
+    2130,
+    45
+   ],
+   [
+    2230,
+    45
+   ]
+  ],
+  "rib_bolts": [
+   [
+    2100,
+    -60
+   ],
+   [
+    2190,
+    -130
+   ],
+   [
+    2280,
+    -60
+   ]
+  ],
+  "ring_w": 1.6,
+  "ring_h": 0.25
+ }
+}

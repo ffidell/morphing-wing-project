@@ -3,7 +3,7 @@ function run_model(k, source_run, build)
 % model. Unlike Phase 5 (fixed coordinates), every point of every sketch is a real SolidWorks dimension driven by an
 % equation on the shared variables in model_parameters.txt, so changing "scale" (or a thickness, or the hardware
 % toggle) there and pressing Ctrl+Q resizes the whole model.
-%   run_model(1)               design 1 of the run in m6_settings (s.source_run, run_006 by default)
+%   run_model(1)               design 1 of the run in m6_settings (s.source_run, mrun_006 by default)
 %   run_model(3, 'run_009')    design 3 of another run
 %   run_model(1, '', false)    write the data and model_parameters.txt only (no SolidWorks)
 %   run_model(1, 'mrun_001')   design 1 of a Phase 3m run (physical-model search, 1 Dec 2026). That design is already at
