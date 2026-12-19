@@ -4,7 +4,7 @@ A single-actuator, six-link mechanism that bends the rear of a wing section from
 
 The mechanism is designed by code: a MATLAB pipeline models the kinematics, aerodynamic loads and structural sizing, a genetic algorithm searches the design space, and Python scripts build the chosen design in SolidWorks and Fusion.
 
-![Final design at +30° flap](kinematics/phase5/results/from_run_011_belt_nolock/design_1/R011_D1_flap+30.png)
+![Final design at +30° flap](design-pipeline/phase5/results/from_run_011_belt_nolock/design_1/R011_D1_flap+30.png)
 
 ## Results
 
@@ -16,39 +16,39 @@ Final design (run_011, Design 1) compared with the original linkage. Forces are 
 | Peak pin force (pin O) | 173.6 kN | 129.4 kN | −25 % |
 | Fits inside the aerofoil with skin clearance | No | Yes | |
 
-![Design 1 through the flap range, with its pins and links sized](kinematics/phase3/results/run_011_belt_nolock/fig_hardware_design1_motion.png)
+![Design 1 through the flap range, with its pins and links sized](design-pipeline/phase3/results/run_011_belt_nolock/fig_hardware_design1_motion.png)
 
-![Trade-off between the top designs](kinematics/phase3/results/run_011_belt_nolock/fig_tradeoff.png)
+![Trade-off between the top designs](design-pipeline/phase3/results/run_011_belt_nolock/fig_tradeoff.png)
 
 ## Physical model (1:5.5)
 
 The final design was re-optimised at model scale (Phase 3m: chord 691 mm, span 210 mm, two mechanisms, M3 pins, 10 mm actuator stroke) and built as an editable SolidWorks model (Phase 6) with a 1 mm TPU belt skin clamped at 70 % chord and wrapped round a trailing-edge roller.
 
-![1:5.5 model with the belt skin, at 0°](kinematics/phase6/results/from_mrun_006_follow_belt_nolock/design_1/Rm006_D1_model_0deg.png)
+![1:5.5 model with the belt skin, at 0°](design-pipeline/phase6/results/from_mrun_006_follow_belt_nolock/design_1/Rm006_D1_model_0deg.png)
 
 The Fusion models (Phases 7 and 7m) build the final design itself, at full size and scaled by 1/5.5 for the wind tunnel, from the same MATLAB results.
 
-![1:5.5 wind-tunnel model in Fusion](kinematics/phase7m/results/from_run_011_belt_nolock/design_1/R011_D1_model_1-5.5.png)
+![1:5.5 wind-tunnel model in Fusion](design-pipeline/phase7m/results/from_run_011_belt_nolock/design_1/R011_D1_model_1-5.5.png)
 
 ## How it works
 
 | Phase | Folder | What it does |
 |---|---|---|
-| 0 | [`kinematics/solidworks`](kinematics/solidworks/README.md) | The original linkage, the starting design and baseline for every comparison: SolidWorks parts and assembly, link lengths, and the first Python scripts that built it through the SolidWorks API |
-| 1 | [`kinematics/phase1`](kinematics/phase1/phase1_summary.md) | Space available in the aerofoil, flap loads at landing and cruise (XFOIL), pin materials |
-| 2 | [`kinematics/phase2`](kinematics/phase2/README.md) | MATLAB model: mechanism pose for any flap angle, fit check, statics and stress |
-| 3 | [`kinematics/phase3`](kinematics/phase3/README.md) | Design search: sensitivity study, genetic algorithm, pattern-search polishing, XFOIL re-check on each design's own shape, scorecard |
-| 3m, 3p | [`phase3m`](kinematics/phase3m/README.md), [`phase3p`](kinematics/phase3p/README.md) | Variants: re-optimising for the physical model, and a mechanism that follows a required tail path |
-| 4 | [`kinematics/phase4`](kinematics/phase4/README.md) | Kinematics by loop-closure equations (derived by hand), rates, dead point, cross-check against Phase 3 |
-| 5 | [`kinematics/phase5`](kinematics/phase5/README.md) | Python + SolidWorks API: one draggable part per link with mates as joints |
-| 6 | [`kinematics/phase6`](kinematics/phase6/README.md) | Fully equation-driven, editable SolidWorks model of the scaled physical model, with the belt or hidden-rubber skin |
-| 7, 7m | [`phase7`](kinematics/phase7/README.md), [`phase7m`](kinematics/phase7m/README.md) | Fusion models of a Phase 3 design, fed from MATLAB by `export_fusion`: the full-size roller-belt flap (7) and the 1:5.5 wind-tunnel model (7m) |
+| 0 | [`design-pipeline/solidworks`](design-pipeline/solidworks/README.md) | The original linkage, the starting design and baseline for every comparison: SolidWorks parts and assembly, link lengths, and the first Python scripts that built it through the SolidWorks API |
+| 1 | [`design-pipeline/phase1`](design-pipeline/phase1/phase1_summary.md) | Space available in the aerofoil, flap loads at landing and cruise (XFOIL), pin materials |
+| 2 | [`design-pipeline/phase2`](design-pipeline/phase2/README.md) | MATLAB model: mechanism pose for any flap angle, fit check, statics and stress |
+| 3 | [`design-pipeline/phase3`](design-pipeline/phase3/README.md) | Design search: sensitivity study, genetic algorithm, pattern-search polishing, XFOIL re-check on each design's own shape, scorecard |
+| 3m, 3p | [`phase3m`](design-pipeline/phase3m/README.md), [`phase3p`](design-pipeline/phase3p/README.md) | Variants: re-optimising for the physical model, and a mechanism that follows a required tail path |
+| 4 | [`design-pipeline/phase4`](design-pipeline/phase4/README.md) | Kinematics by loop-closure equations (derived by hand), rates, dead point, cross-check against Phase 3 |
+| 5 | [`design-pipeline/phase5`](design-pipeline/phase5/README.md) | Python + SolidWorks API: one draggable part per link with mates as joints |
+| 6 | [`design-pipeline/phase6`](design-pipeline/phase6/README.md) | Fully equation-driven, editable SolidWorks model of the scaled physical model, with the belt or hidden-rubber skin |
+| 7, 7m | [`phase7`](design-pipeline/phase7/README.md), [`phase7m`](design-pipeline/phase7m/README.md) | Fusion models of a Phase 3 design, fed from MATLAB by `export_fusion`: the full-size roller-belt flap (7) and the 1:5.5 wind-tunnel model (7m) |
 
 Each phase README starts with the same four lines: what it does, what it needs, the command to run, and where the outputs go. Design assumptions and their sources are in [`ASSUMPTIONS.md`](ASSUMPTIONS.md); the hand derivation of the kinematics and the research notes are in [`docs/`](docs/). [`docs/skin_material_handover.pdf`](docs/skin_material_handover.pdf) is the flexible-skin material choice (carbon/epoxy IM7/8552, ±45°, 1.83 mm) and its checks, from 19 Nov 2026, before the final belt design; its 1.83 mm thickness is the one used in the Fusion model.
 
 ## Design history: skin types
 
-The flexible skin went through five designs. All five are still in the Phase 3 code and can be selected with one line (`p.skin.type` in `kinematics/phase3/mw_params.m`); only the final one's results are published here.
+The flexible skin went through five designs. All five are still in the Phase 3 code and can be selected with one line (`p.skin.type` in `design-pipeline/phase3/mw_params.m`); only the final one's results are published here.
 
 | Skin type | Idea | Runs | Outcome |
 |---|---|---|---|
@@ -68,14 +68,14 @@ The flexible skin went through five designs. All five are still in the Phase 3 c
 
 ## How to run
 
-1. Install MATLAB (with the two toolboxes above) and [XFOIL](https://web.mit.edu/drela/Public/web/xfoil/). Put `xfoil.exe` in `kinematics/phase3/data/`.
+1. Install MATLAB (with the two toolboxes above) and [XFOIL](https://web.mit.edu/drela/Public/web/xfoil/). Put `xfoil.exe` in `design-pipeline/phase3/data/`.
 2. In MATLAB, at the top of this folder, run `run_pipeline`. For run_011 Design 1 it runs Phase 4 (kinematics) and the Phase 7 Fusion export. Options:
    - `run_pipeline('search', true)` runs the whole Phase 3 search first (`run_all`, 30-60 min) and uses its newest run
    - `run_pipeline('design', 2)` or `run_pipeline('run', 'run_009')` picks another design or run
    - `run_pipeline('solidworks', true)` also builds the Phase 5 SolidWorks assembly (needs SolidWorks and Python 3 with `pywin32`; the standard Python 3.13 install is found automatically, otherwise set `s.python_exe` in `phase5/sw_settings.m`)
    - `run_pipeline('model', true)` also re-optimises the design for the 1:5.5 physical model (Phase 3m, follow mode) and builds it in SolidWorks (Phase 6, about an hour)
    - for a completely new design after changing the settings: `run_pipeline('search', true, 'solidworks', true, 'model', true)`
-3. In Fusion: Shift+S > Scripts and Add-Ins > `BuildFlap` (full size, [`phase7`](kinematics/phase7/README.md)) or `BuildModel` (1:5.5, [`phase7m`](kinematics/phase7m/README.md)) > Run.
+3. In Fusion: Shift+S > Scripts and Add-Ins > `BuildFlap` (full size, [`phase7`](design-pipeline/phase7/README.md)) or `BuildModel` (1:5.5, [`phase7m`](design-pipeline/phase7m/README.md)) > Run.
 
 Each phase can also be run on its own: the command is at the top of its README.
 

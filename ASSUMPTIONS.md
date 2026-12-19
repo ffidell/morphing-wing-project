@@ -2,7 +2,7 @@
 
 Assumptions made in the morphing trailing-edge flap project (A320 wing section, chord 3.8 m, NASA SC(2)-0414).
 Each entry states the assumption and the value used; where it matters, how it compares with the real aircraft and what it affects.
-Values are those in the model for run_011_belt_nolock (2 Dec 2026), the run of the final design (Design 1); checked against the live settings on 8 Dec 2026. Source files: `kinematics\phase3\mw_params.m`, `kinematics\phase3\mw_opt_settings.m`, `kinematics\phase4\kin_settings.m`.
+Values are those in the model for run_011_belt_nolock (2 Dec 2026), the run of the final design (Design 1); checked against the live settings on 8 Dec 2026. Source files: `design-pipeline\phase3\mw_params.m`, `design-pipeline\phase3\mw_opt_settings.m`, `design-pipeline\phase4\kin_settings.m`.
 [EST] = estimated value, not taken from a source or a chosen product.
 
 ---
@@ -14,7 +14,7 @@ Values are those in the model for run_011_belt_nolock (2 Dec 2026), the run of t
 - flexible section from 70 % to 85 % chord;
 - solid tail from 85 % chord to the trailing edge.
 
-In the model: `p.layout.x_flex_start = 0.70` and `p.layout.x_flex_end = 0.85` in `kinematics\phase3\mw_params.m`.
+In the model: `p.layout.x_flex_start = 0.70` and `p.layout.x_flex_end = 0.85` in `design-pipeline\phase3\mw_params.m`.
 
 **Comparison with the A320.** The real A320 flap is smaller: about 21 % of chord at this station (mean flap chord about 0.79 m, from a flap area of 21.1 m² and a flap span of 0.78 of the 34.1 m wing span; Jenkinson, Simpkin & Rhodes, *Civil Jet Aircraft Design*, Data A). The moving chord used here is therefore about 40 % larger than the A320's.
 

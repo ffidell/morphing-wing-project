@@ -17,7 +17,7 @@ for i = 1:2:numel(varargin)
     o.(lower(varargin{i})) = varargin{i+1};
 end
 root = fileparts(mfilename('fullpath'));
-K = fullfile(root, 'kinematics');
+K = fullfile(root, 'design-pipeline');
 here0 = pwd;  c = onCleanup(@() cd(here0));
 
 if o.search
