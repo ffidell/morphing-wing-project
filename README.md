@@ -1,6 +1,6 @@
 # Morphing trailing-edge flap for an A320-class wing
 
-A single-actuator, six-link mechanism that bends the rear of a wing section from **−2° to +30°** under a flexible skin, instead of a conventional hinged flap. Designed for a full-size A320 wing station (chord 3.8 m, NASA SC(2)-0414 aerofoil) as a third-year group project at INSA Lyon (2026).
+A single-actuator, six-link mechanism that bends the rear of a wing section from **−2° to +30°** under a flexible skin, instead of a conventional single-slotted Fowler flap. Designed for a full-size A320 wing station (chord 3.8 m, NASA SC(2)-0414 aerofoil) as a third-year group project at INSA Lyon (2026).
 
 The mechanism is designed by code: a MATLAB pipeline models the kinematics, aerodynamic loads and structural sizing, a genetic algorithm searches the design space, and Python scripts build the chosen design in SolidWorks and Fusion.
 

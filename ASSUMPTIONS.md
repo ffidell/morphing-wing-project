@@ -18,9 +18,9 @@ In the model: `p.layout.x_flex_start = 0.70` and `p.layout.x_flex_end = 0.85` in
 
 **Comparison with the A320.** The real A320 flap is smaller: about 21 % of chord at this station (mean flap chord about 0.79 m, from a flap area of 21.1 m² and a flap span of 0.78 of the 34.1 m wing span; Jenkinson, Simpkin & Rhodes, *Civil Jet Aircraft Design*, Data A). The moving chord used here is therefore about 40 % larger than the A320's.
 
-**Hinged-flap baseline.** The conventional hinged (single-slotted Fowler) flap used as the reference case for the CFD comparison (Hinged flap baseline v01) uses the same 30 % chord, starting at the same 70 % chord position, so the two concepts are compared at equal moving chord.
+**Fowler flap baseline.** The conventional single-slotted Fowler flap used as the reference case for the CFD comparison (file name HF-v01, "Hinged flap baseline v01") uses the same 30 % chord, starting at the same 70 % chord position, so the two concepts are compared at equal moving chord.
 
-**Effect.** Lift, air loads and actuator forces are higher than they would be for an A320-sized flap at the same deflection. Absolute values should not be read as A320 values; comparisons between the morphing and hinged concepts are unaffected because both use the same moving chord.
+**Effect.** Lift, air loads and actuator forces are higher than they would be for an A320-sized flap at the same deflection. Absolute values should not be read as A320 values; comparisons between the morphing and Fowler flap concepts are unaffected because both use the same moving chord.
 
 **Justification.** *(to be completed by the team)*
 
@@ -96,6 +96,8 @@ Sea-level density (1.225 kg/m³) is used for the cases defined by airspeed (VFE,
 **A22. Load paths.** Each flexible skin acts as a simply supported strip: part of its air load goes to the tail end (E upper, T lower), the rest to the fixed structure. The tail air load is split evenly between T and E, with its moment carried as a couple between them. Loads are interpolated linearly between table points.
 
 **A23. Tail weight ignored** (0 kg/m).
+
+**A55. Sweep only partly included in cruise.** The cruise air loads use the Mach number normal to the 25° sweep (0.707), but the full dynamic pressure. Simple sweep theory would also multiply the dynamic pressure by cos²(25°) = 0.82, and raise the section lift coefficient to match. Checked 22 Dec 2026 for run_011 Design 1 with the attached-flow XFOIL loads: peak screw force 79.9 → 67.6 kN and pin O 129.4 → 109.1 kN (both about −15 %). The value used is therefore conservative in this model. Shocks are not covered by XFOIL and are checked by CFD (Phase 8). The landing cases do not include sweep.
 
 ## Lock and actuator
 
