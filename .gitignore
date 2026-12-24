@@ -34,6 +34,13 @@ design-pipeline/phase7m/results/*
 design-pipeline/solidworks/run_004_design1/
 
 
+# Phase 8 meshes and Fluent solutions: large, and run_cfd makes them again
+design-pipeline/phase8/results/**/*.h5
+design-pipeline/phase8/results/**/*.stp
+design-pipeline/phase8/results/**/*.fmd
+design-pipeline/phase8/results/**/job.json
+design-pipeline/phase8/results/**/flow.npz
+
 # Phase 6 debugging scratch scripts and their output
 design-pipeline/phase6/dev/
 

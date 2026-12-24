@@ -1,0 +1,1 @@
+{"chord_mm": 3800, "farfield_chords": 30, "near_region_chords": [-0.3, 3, -0.6, 1], "facet_deviation_mm": 0.01, "facet_angle_deg": 1, "max_size_mm": 8000, "growth_rate": 1.15, "curvature_angle_deg": 3, "first_layer_mm": 0.006, "wing_size_mm": 16, "te_size_mm": 2.8, "near_size_mm": 70, "n_layers": 32, "layer_growth": 1.25, "shape_id": "c7984e55b6", "recipe": 2}

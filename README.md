@@ -30,6 +30,26 @@ The Fusion models (Phases 7 and 7m) build the final design itself, at full size 
 
 ![1:5.5 wind-tunnel model in Fusion](design-pipeline/phase7m/results/from_run_011_belt_nolock/design_1/R011_D1_model_1-5.5.png)
 
+## Airflow (CFD)
+
+Phase 8 solves the airflow around the final design in Ansys Fluent, as a 2D section. This is work in progress: the results are not compared with test data yet, and the full landing set is still to be run.
+
+**Cruise (Mach 0.707, flap 0°, wing angle 3°).** The air speeds up over the top of the wing, then slows down suddenly in a shock wave at about 49 % chord. It is the sharp edge between yellow and green in the first picture, and the steep drop of the top-skin line in the second.
+
+![Cruise: speed around the wing, with the shock wave](design-pipeline/phase8/results/from_run_011_belt_nolock/design_1/cases/cruise_flap+00_alpha+03_medium/flow.png)
+
+![Cruise: pressure along the wing](design-pipeline/phase8/results/from_run_011_belt_nolock/design_1/cases/cruise_flap+00_alpha+03_medium/pressure.png)
+
+**Landing (Mach 0.2, flap +30°, wing angle 4°).** The flow leaves the top skin at 74 % chord, just behind the start of the flap, and leaves a large area of slow, circulating air behind it. There is no shock wave at this speed.
+
+![Landing: speed around the wing, with the separated flow](design-pipeline/phase8/results/from_run_011_belt_nolock/design_1/cases/landing_flap+30_alpha+04_fine/flow.png)
+
+![Landing: pressure along the wing](design-pipeline/phase8/results/from_run_011_belt_nolock/design_1/cases/landing_flap+30_alpha+04_fine/pressure.png)
+
+**Cruise lift against wing angle.** Hollow points did not settle: the lift keeps swinging, so they show one moment, not an average.
+
+![Cruise lift against wing angle, flap 0° and -2°](design-pipeline/phase8/results/from_run_011_belt_nolock/design_1/cruise_lift.png)
+
 ## How it works
 
 | Phase | Folder | What it does |
@@ -43,6 +63,7 @@ The Fusion models (Phases 7 and 7m) build the final design itself, at full size 
 | 5 | [`design-pipeline/phase5`](design-pipeline/phase5/README.md) | Python + SolidWorks API: one draggable part per link with mates as joints |
 | 6 | [`design-pipeline/phase6`](design-pipeline/phase6/README.md) | Fully equation-driven, editable SolidWorks model of the scaled physical model, with the belt or hidden-rubber skin |
 | 7, 7m | [`phase7`](design-pipeline/phase7/README.md), [`phase7m`](design-pipeline/phase7m/README.md) | Fusion models of a Phase 3 design, fed from MATLAB by `export_fusion`: the full-size roller-belt flap (7) and the 1:5.5 wind-tunnel model (7m) |
+| 8 | [`phase8`](design-pipeline/phase8/README.md) | Airflow around a Phase 3 design in Ansys Fluent (in progress: mesh check and cruise set solved, landing set not run yet) |
 
 Each phase README starts with the same four lines: what it does, what it needs, the command to run, and where the outputs go. Design assumptions and their sources are in [`ASSUMPTIONS.md`](ASSUMPTIONS.md); the hand derivation of the kinematics and the research notes are in [`docs/`](docs/). [`docs/skin_material_handover.pdf`](docs/skin_material_handover.pdf) is the flexible-skin material choice (carbon/epoxy IM7/8552, ±45°, 1.83 mm) and its checks, from 19 Nov 2026, before the final belt design; its 1.83 mm thickness is the one used in the Fusion model.
 
@@ -63,6 +84,7 @@ The flexible skin went through five designs. All five are still in the Phase 3 c
 - **MATLAB** with the Optimization and Global Optimization Toolboxes (genetic algorithm, `patternsearch`)
 - **XFOIL** for the aerodynamic loads, called from MATLAB
 - **Python** with `pywin32` driving the **SolidWorks API**
+- **Ansys Fluent** (Student 2026 R1) run from Python for the CFD
 - **Fusion** scripts (Python) for the Fusion models; numpy and shapely for the 1:5.5 model geometry
 - Developed with an AI coding assistant (Claude) connected to MATLAB and SolidWorks through MCP; results were verified against hand-derived loop-closure equations
 
@@ -74,12 +96,13 @@ The flexible skin went through five designs. All five are still in the Phase 3 c
    - `run_pipeline('design', 2)` or `run_pipeline('run', 'run_009')` picks another design or run
    - `run_pipeline('solidworks', true)` also builds the Phase 5 SolidWorks assembly (needs SolidWorks and Python 3 with `pywin32`; the standard Python 3.13 install is found automatically, otherwise set `s.python_exe` in `phase5/sw_settings.m`)
    - `run_pipeline('model', true)` also re-optimises the design for the 1:5.5 physical model (Phase 3m, follow mode) and builds it in SolidWorks (Phase 6, about an hour)
+   - `run_pipeline('cfd', true)` also runs the airflow around the design in Ansys Fluent (needs Ansys Student 2026 R1 and Python packages, see [`phase8`](design-pipeline/phase8/README.md))
    - for a completely new design after changing the settings: `run_pipeline('search', true, 'solidworks', true, 'model', true)`
 3. In Fusion: Shift+S > Scripts and Add-Ins > `BuildFlap` (full size, [`phase7`](design-pipeline/phase7/README.md)) or `BuildModel` (1:5.5, [`phase7m`](design-pipeline/phase7m/README.md)) > Run.
 
 Each phase can also be run on its own: the command is at the top of its README.
 
-Included results: the final aircraft-scale run (`run_011`) with its Fusion models (`phase7` full size, `phase7m` 1:5.5, as .f3d files), and the 1:5.5 physical-model design that follows its Design 1 (`phase3m/results/mrun_006_follow_belt_nolock`) with its Phase 6 SolidWorks model (`phase6/results/from_mrun_006_follow_belt_nolock`).
+Included results: the final aircraft-scale run (`run_011`) with its Fusion models (`phase7` full size, `phase7m` 1:5.5, as .f3d files), and the 1:5.5 physical-model design that follows its Design 1 (`phase3m/results/mrun_006_follow_belt_nolock`) with its Phase 6 SolidWorks model (`phase6/results/from_mrun_006_follow_belt_nolock`). Phase 8 includes the loads, pressures and pictures of the solved CFD cases, but not the large mesh and Fluent files.
 
 ## Team
 
